@@ -1,0 +1,916 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { 
+  Menu, X, ChevronDown, ChevronRight, Activity, TrendingUp, Shield, 
+  Users, BarChart2, Crosshair, Zap, Layers, Globe, Monitor, 
+  ArrowUpRight, Play, CheckCircle2, Lock, Instagram, Youtube, MessagesSquare
+} from 'lucide-react';
+
+
+// Custom hook for scroll reveal animations
+const useScrollReveal = () => {
+  const ref = useRef(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+    );
+
+    if (ref.current) {
+      observer.observe(ref.current);
+    }
+
+    return () => {
+      if (ref.current) observer.unobserve(ref.current);
+    };
+  }, []);
+
+  return [ref, isVisible];
+};
+
+const Reveal = ({ children, className = '', delay = 0 }) => {
+  const [ref, isVisible] = useScrollReveal();
+  
+  return (
+    <div 
+      ref={ref} 
+      className={`transition-all duration-1000 ease-out ${
+        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+      } ${className}`}
+      style={{ transitionDelay: `${delay}ms` }}
+    >
+      {children}
+    </div>
+  );
+};
+
+
+const NglLogo = ({ className = "h-8" }) => (
+  <div className={`flex items-center gap-2 ${className}`}>
+    <svg viewBox="0 0 100 100" className="h-full w-auto drop-shadow-[0_0_8px_rgba(0,229,255,0.5)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20 80V20L50 50L80 20V80" stroke="#00E5FF" strokeWidth="8" strokeLinecap="square" strokeLinejoin="miter"/>
+      <path d="M50 50V80" stroke="#FFFFFF" strokeWidth="8" strokeLinecap="square"/>
+      <rect x="10" y="10" width="80" height="80" stroke="#00E5FF" strokeWidth="2" strokeOpacity="0.3"/>
+    </svg>
+    <span className="font-bold text-xl tracking-widest text-white uppercase">
+      NGL <span className="text-[#00E5FF] font-light">Trader</span>
+    </span>
+  </div>
+);
+
+const PrimaryButton = ({ children, onClick, className = '' }) => (
+  <button 
+    onClick={onClick}
+    className={`relative group overflow-hidden bg-[#00E5FF]/10 border border-[#00E5FF]/50 text-[#00E5FF] px-8 py-3 rounded-none uppercase tracking-wider font-semibold text-sm transition-all hover:bg-[#00E5FF] hover:text-black ${className}`}
+  >
+    <span className="relative z-10 flex items-center justify-center gap-2">
+      {children}
+    </span>
+    <div className="absolute inset-0 bg-[#00E5FF] translate-y-[100%] group-hover:translate-y-0 transition-transform duration-300 ease-in-out z-0"></div>
+  </button>
+);
+
+const SecondaryButton = ({ children, onClick, className = '' }) => (
+  <button 
+    onClick={onClick}
+    className={`bg-white/5 border border-white/10 text-white px-8 py-3 rounded-none uppercase tracking-wider font-semibold text-sm transition-all hover:bg-white/10 hover:border-white/30 flex items-center justify-center gap-2 ${className}`}
+  >
+    {children}
+  </button>
+);
+
+
+const Navbar = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 50);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const navLinks = ['About', 'Education', 'Strategies', 'Live Trading', 'Community', 'Courses'];
+
+  return (
+    <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'bg-[#030305]/90 backdrop-blur-md border-b border-white/5 py-4' : 'bg-transparent py-6'}`}>
+      <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+        <a href="#" className="z-50"><NglLogo /></a>
+        
+        {/* Desktop Nav */}
+        <div className="hidden lg:flex items-center gap-8">
+          <div className="flex gap-6">
+            {navLinks.map((link) => (
+              <a key={link} href={`#${link.toLowerCase().replace(' ', '-')}`} className="text-xs uppercase tracking-widest text-gray-400 hover:text-[#00E5FF] transition-colors">
+                {link}
+              </a>
+            ))}
+          </div>
+          <div className="h-4 w-px bg-white/20"></div>
+          <PrimaryButton className="px-6 py-2 text-xs">Join NGL</PrimaryButton>
+        </div>
+
+        {/* Mobile Toggle */}
+        <button className="lg:hidden text-white z-50" onClick={() => setIsOpen(!isOpen)}>
+          {isOpen ? <X size={28} /> : <Menu size={28} />}
+        </button>
+
+        {/* Mobile Menu */}
+        <div className={`fixed inset-0 bg-[#050505] z-40 flex flex-col pt-24 px-6 transition-transform duration-300 lg:hidden ${isOpen ? 'translate-x-0' : 'translate-x-full'}`}>
+          {navLinks.map((link) => (
+            <a 
+              key={link} 
+              href={`#${link.toLowerCase().replace(' ', '-')}`} 
+              onClick={() => setIsOpen(false)}
+              className="text-2xl font-light text-white py-4 border-b border-white/10 uppercase tracking-widest"
+            >
+              {link}
+            </a>
+          ))}
+          <div className="mt-8">
+            <PrimaryButton className="w-full">Join NGL Trader</PrimaryButton>
+          </div>
+        </div>
+      </div>
+    </nav>
+  );
+};
+
+
+const Hero = () => {
+  return (
+    <section className="relative min-h-screen flex items-center pt-20 overflow-hidden bg-[#030305]">
+      {/* Background Effects */}
+      <div className="absolute inset-0 z-0">
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(0,229,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,229,255,0.03)_1px,transparent_1px)] bg-[size:50px_50px] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_70%,transparent_100%)]"></div>
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#00E5FF]/10 rounded-full blur-[120px]"></div>
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#0055FF]/10 rounded-full blur-[120px]"></div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10 w-full grid lg:grid-cols-2 gap-12 items-center">
+        
+        {/* Left Content */}
+        <div className="flex flex-col items-start pt-12 lg:pt-0">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00E5FF]/10 border border-[#00E5FF]/30 text-[#00E5FF] text-xs font-mono mb-6">
+            <span className="w-2 h-2 rounded-full bg-[#00E5FF] animate-pulse"></span>
+            SYSTEM ONLINE
+          </div>
+          <h1 className="text-5xl md:text-7xl font-bold text-white tracking-tighter leading-[1.1] mb-6">
+            TRADE WITH <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00E5FF] to-[#0055FF]">PRECISION.</span><br />
+            BUILD WITH <span className="text-white">KNOWLEDGE.</span>
+          </h1>
+          <p className="text-lg text-gray-400 max-w-lg mb-10 leading-relaxed">
+            A modern trading ecosystem built for traders who want to understand the market, develop real skills and trade with discipline.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+            <PrimaryButton>Join NGL Trader</PrimaryButton>
+            <SecondaryButton>Explore Platform</SecondaryButton>
+          </div>
+          <div className="mt-12 flex items-center gap-4 text-xs font-mono text-gray-500 uppercase tracking-widest">
+            <span>Education</span> <span className="text-[#00E5FF]">•</span>
+            <span>Analysis</span> <span className="text-[#00E5FF]">•</span>
+            <span>Live Trading</span>
+          </div>
+        </div>
+
+        {/* Right Dashboard Visualization */}
+        <div className="relative hidden md:block">
+          <div className="relative w-full aspect-square max-w-lg mx-auto bg-black/40 border border-white/10 rounded-2xl backdrop-blur-xl p-6 shadow-[0_0_50px_rgba(0,229,255,0.1)] overflow-hidden">
+            {/* Terminal Header */}
+            <div className="flex justify-between items-center border-b border-white/10 pb-4 mb-4">
+              <div className="flex gap-2">
+                <div className="w-3 h-3 rounded-full bg-red-500/50"></div>
+                <div className="w-3 h-3 rounded-full bg-yellow-500/50"></div>
+                <div className="w-3 h-3 rounded-full bg-green-500/50"></div>
+              </div>
+              <div className="text-xs font-mono text-gray-500">NGL_TERMINAL_v1.0</div>
+            </div>
+
+            {/* Main Chart Area Mockup */}
+            <div className="h-48 border border-white/5 bg-white/[0.02] rounded-lg relative overflow-hidden mb-4 p-4 flex flex-col justify-between">
+              <div className="flex justify-between items-start">
+                <div>
+                  <div className="text-white font-mono text-lg font-bold">XAUUSD</div>
+                  <div className="text-[#00E5FF] font-mono text-sm">+2.84%</div>
+                </div>
+                <div className="bg-[#00E5FF]/20 text-[#00E5FF] text-xs px-2 py-1 rounded font-mono border border-[#00E5FF]/30">
+                  BUY SIGNAL
+                </div>
+              </div>
+              
+              {/* Simulated Chart Line */}
+              <div className="absolute bottom-0 left-0 right-0 h-24">
+                <svg viewBox="0 0 400 100" className="w-full h-full" preserveAspectRatio="none">
+                  <path d="M0 80 Q 50 20 100 50 T 200 30 T 300 70 T 400 10" fill="none" stroke="url(#chartGrad)" strokeWidth="2"/>
+                  <path d="M0 80 Q 50 20 100 50 T 200 30 T 300 70 T 400 10 L 400 100 L 0 100 Z" fill="url(#fillGrad)" opacity="0.2"/>
+                  <defs>
+                    <linearGradient id="chartGrad" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stopColor="#0055FF"/>
+                      <stop offset="100%" stopColor="#00E5FF"/>
+                    </linearGradient>
+                    <linearGradient id="fillGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#00E5FF"/>
+                      <stop offset="100%" stopColor="transparent"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+            </div>
+
+            {/* Data Cards Grid */}
+            <div className="grid grid-cols-2 gap-4">
+              <div className="bg-white/[0.02] border border-white/5 p-4 rounded-lg">
+                <div className="text-gray-500 text-xs mb-1 font-mono uppercase">Market Trend</div>
+                <div className="text-white font-mono text-lg flex items-center gap-2">
+                  BULLISH <TrendingUp size={16} className="text-[#00E5FF]"/>
+                </div>
+              </div>
+              <div className="bg-white/[0.02] border border-white/5 p-4 rounded-lg">
+                <div className="text-gray-500 text-xs mb-1 font-mono uppercase">Risk / Reward</div>
+                <div className="text-white font-mono text-lg">1 : 3</div>
+              </div>
+            </div>
+            
+            {/* Floating Elements */}
+            <div className="absolute top-1/4 -right-6 bg-black border border-white/10 px-4 py-2 rounded shadow-xl flex items-center gap-3 animate-[bounce_4s_infinite]">
+              <span className="text-white font-mono text-sm">BTCUSD</span>
+              <span className="text-red-400 font-mono text-sm">-1.2%</span>
+            </div>
+            <div className="absolute bottom-1/3 -left-8 bg-black border border-white/10 px-4 py-2 rounded shadow-xl flex items-center gap-3 animate-[bounce_5s_infinite_reverse]">
+              <span className="text-white font-mono text-sm">NAS100</span>
+              <span className="text-green-400 font-mono text-sm">+0.8%</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  );
+};
+
+
+const Stats = () => {
+  const stats = [
+    { value: "2022", label: "Founded" },
+    { value: "600+", label: "Students Educated" },
+    { value: "10+", label: "Trading Strategies" },
+    { value: "24/7", label: "Market Community" }
+  ];
+
+  return (
+    <section className="border-y border-white/5 bg-[#050505]">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 py-12">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 divide-x divide-white/5">
+          {stats.map((stat, idx) => (
+            <Reveal key={idx} delay={idx * 100} className={`text-center ${idx % 2 === 0 ? 'border-none md:border-l' : ''}`}>
+              <div className="text-3xl md:text-4xl font-mono text-white mb-2">{stat.value}</div>
+              <div className="text-xs uppercase tracking-widest text-gray-500">{stat.label}</div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const WhyNGL = () => {
+  const features = [
+    {
+      icon: <Activity className="w-8 h-8 text-[#00E5FF]" />,
+      title: "Trading Education",
+      desc: "Learn market structure, technical analysis, risk management and practical trading concepts."
+    },
+    {
+      icon: <Monitor className="w-8 h-8 text-[#00E5FF]" />,
+      title: "Live Market Analysis",
+      desc: "Follow real market scenarios and understand how professional-style analysis is performed."
+    },
+    {
+      icon: <Layers className="w-8 h-8 text-[#00E5FF]" />,
+      title: "Trading Strategies",
+      desc: "Explore structured trading methodologies designed around different market conditions."
+    },
+    {
+      icon: <Users className="w-8 h-8 text-[#00E5FF]" />,
+      title: "Community",
+      desc: "Connect with traders, discuss markets and continuously improve your execution."
+    }
+  ];
+
+  return (
+    <section className="py-24 bg-[#030305]" id="about">
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+        <Reveal>
+          <div className="text-center max-w-3xl mx-auto mb-20">
+            <h2 className="text-[#00E5FF] text-sm uppercase tracking-widest font-semibold mb-4">Why NGL Trader?</h2>
+            <h3 className="text-3xl md:text-5xl font-bold text-white tracking-tight mb-6">
+              MORE THAN A TRADING COURSE.<br/>A COMPLETE ECOSYSTEM.
+            </h3>
+          </div>
+        </Reveal>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {features.map((feat, idx) => (
+            <Reveal key={idx} delay={idx * 150}>
+              <div className="group h-full bg-white/[0.02] border border-white/5 p-8 hover:bg-white/[0.04] hover:border-[#00E5FF]/30 transition-all duration-300 relative overflow-hidden">
+                <div className="absolute top-0 right-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <ArrowUpRight className="text-[#00E5FF]/50 w-5 h-5" />
+                </div>
+                <div className="mb-6 relative">
+                  <div className="absolute inset-0 bg-[#00E5FF]/20 blur-xl rounded-full scale-0 group-hover:scale-150 transition-transform duration-500"></div>
+                  <div className="relative z-10">{feat.icon}</div>
+                </div>
+                <h4 className="text-xl font-semibold text-white mb-3">{feat.title}</h4>
+                <p className="text-gray-400 text-sm leading-relaxed">{feat.desc}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+
+const About = () => {
+  return (
+    <section className="py-24 bg-[#050505] border-t border-white/5 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 grid lg:grid-cols-2 gap-16 items-center">
+        <Reveal className="relative">
+          <div className="aspect-square bg-gradient-to-tr from-[#00E5FF]/10 to-transparent border border-white/10 flex items-center justify-center relative overflow-hidden">
+             {/* Abstract Geometric Design */}
+             <div className="absolute inset-0 opacity-20 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik0zNiAzNHYtNGgtMnY0aC00djJoNHY0aDJ2LTRoNHYtMmgtNHptMC0zMFYwaC0ydjRoLTR2Mmg0djRoMnYtNGg0VjRoLTR6TTI2IDY0di00aC0ydjRoLTR2Mmg0djRoMnYtNGg0di0yaC00em0wLTMwdi00aC0ydjRoLTR2Mmg0djRoMnYtNGg0di0yaC00em0wLTMwdi00aC0ydjRoLTR2Mmg0djRoMnYtNGg0di0yaC00ek0xNiA2NHYtNGgtMnY0aC00djJoNHY0aDJ2LTRoNHYtMmgtNHptMC0zMHYtNGgtMnY0aC00djJoNHY0aDJ2LTRoNHYtMmgtNHptMC0zMFYwaC0ydjRoLTR2Mmg0djRoMnYtNGg0VjRoLTR6TTIgNjRWNjBINHY2aDJ2LThIMHYxMmgyem0wLTMwVjMwSDB2MTJoMnYtOGgydjZINFYzNGgtMnpNMiA0VjBIMHYxMmgyVjRoMnY2aDJWMkg0djJIMnoiIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSIvPjwvZz48L3N2Zz4=')]"></div>
+             <NglLogo className="scale-150 relative z-10 opacity-50" />
+             <div className="absolute top-10 left-10 w-24 h-24 border-t border-l border-[#00E5FF]/30"></div>
+             <div className="absolute bottom-10 right-10 w-24 h-24 border-b border-r border-[#00E5FF]/30"></div>
+          </div>
+        </Reveal>
+        
+        <Reveal delay={200}>
+          <h3 className="text-3xl md:text-4xl font-bold text-white mb-8 tracking-tight">
+            BUILT FOR TRADERS WHO WANT TO <span className="text-[#00E5FF]">UNDERSTAND</span> THE MARKET.
+          </h3>
+          <div className="space-y-6 text-gray-400 text-sm md:text-base leading-relaxed">
+            <p>
+              NGL Trader is focused on helping traders develop a structured approach to the financial markets through education, market analysis, practical strategies and a focused trading community.
+            </p>
+            <p>
+              The objective is not to promote unrealistic promises. The objective is to help traders understand:
+            </p>
+            <div className="grid grid-cols-2 gap-y-3 font-mono text-xs uppercase text-white/80 mt-6">
+              <div className="flex items-center gap-2"><div className="w-1.5 h-1.5 bg-[#00E5FF]"></div> Market structure</div>
+              <div className="flex items-center gap-2"><div className="w-1.5 h-1.5 bg-[#00E5FF]"></div> Trading psychology</div>
+              <div className="flex items-center gap-2"><div className="w-1.5 h-1.5 bg-[#00E5FF]"></div> Price action</div>
+              <div className="flex items-center gap-2"><div className="w-1.5 h-1.5 bg-[#00E5FF]"></div> Strategy development</div>
+              <div className="flex items-center gap-2"><div className="w-1.5 h-1.5 bg-[#00E5FF]"></div> Technical analysis</div>
+              <div className="flex items-center gap-2"><div className="w-1.5 h-1.5 bg-[#00E5FF]"></div> Trade execution</div>
+              <div className="flex items-center gap-2"><div className="w-1.5 h-1.5 bg-[#00E5FF]"></div> Risk management</div>
+              <div className="flex items-center gap-2"><div className="w-1.5 h-1.5 bg-[#00E5FF]"></div> Market discipline</div>
+            </div>
+            <div className="pt-8">
+              <SecondaryButton>Discover NGL Trader</SecondaryButton>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+};
+
+const EducationJourney = () => {
+  const steps = [
+    "MARKET FOUNDATIONS", "TECHNICAL ANALYSIS", "PRICE ACTION", 
+    "STRATEGY DEVELOPMENT", "RISK MANAGEMENT", "TRADING PSYCHOLOGY", "LIVE MARKET APPLICATION"
+  ];
+
+  return (
+    <section className="py-24 bg-[#030305] relative overflow-hidden" id="education">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+        <Reveal>
+          <div className="text-center mb-16">
+             <h2 className="text-[#00E5FF] text-sm uppercase tracking-widest font-semibold mb-4">Trading Education</h2>
+             <h3 className="text-3xl md:text-5xl font-bold text-white tracking-tight">
+                LEARN THE MARKET.<br/>MASTER YOUR PROCESS.
+             </h3>
+          </div>
+        </Reveal>
+
+        <div className="relative">
+          {/* Connecting Line hidden on mobile */}
+          <div className="hidden md:block absolute top-1/2 left-0 w-full h-px bg-white/10 -translate-y-1/2 z-0"></div>
+          
+          <div className="grid grid-cols-1 md:flex md:overflow-x-auto snap-x snap-mandatory gap-6 md:pb-12 hide-scrollbar scroll-smooth">
+            {steps.map((step, idx) => (
+              <Reveal key={idx} delay={idx * 100} className="md:min-w-[300px] snap-center">
+                <div className="bg-[#050505] border border-white/5 p-8 relative z-10 group hover:border-[#00E5FF]/30 transition-colors duration-300">
+                  <div className="text-6xl font-mono font-bold text-white/5 absolute -top-4 -right-2 group-hover:text-[#00E5FF]/5 transition-colors">
+                    0{idx + 1}
+                  </div>
+                  <div className="w-12 h-12 bg-white/5 flex items-center justify-center font-mono text-[#00E5FF] mb-6 border border-white/10">
+                    {idx + 1 < 10 ? `0${idx + 1}` : idx + 1}
+                  </div>
+                  <h4 className="text-white font-bold tracking-wider text-sm uppercase mb-2">{step}</h4>
+                  <div className="h-1 w-8 bg-[#00E5FF]/50 mt-4 group-hover:w-full transition-all duration-500"></div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+
+const Strategies = () => {
+  const strategies = [
+    { name: "NGL VECTOR", desc: "Trend-following methodology focused on identifying directional market movement." },
+    { name: "NGL PULSE", desc: "Short-term market analysis framework designed around momentum and volatility." },
+    { name: "NGL STRUCTURE", desc: "Market-structure based approach focusing on key highs, lows and price behavior." },
+    { name: "NGL SNIPER", desc: "A selective setup framework focused on waiting for defined trade conditions." },
+    { name: "NGL FLOW", desc: "A methodology built around momentum, market flow and confirmation." },
+    { name: "NGL EDGE", desc: "A systematic framework combining multiple market conditions into a structured setup." }
+  ];
+
+  return (
+    <section className="py-24 bg-[#050505] border-y border-white/5" id="strategies">
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+        <Reveal>
+          <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+            <div>
+              <h2 className="text-[#00E5FF] text-sm uppercase tracking-widest font-semibold mb-4">The Lab</h2>
+              <h3 className="text-3xl md:text-5xl font-bold text-white tracking-tight">THE NGL STRATEGY LAB</h3>
+            </div>
+            <p className="text-gray-500 text-xs max-w-xs text-right hidden md:block">
+              *Educational frameworks. No strategy guarantees profits. Risk management is essential.
+            </p>
+          </div>
+        </Reveal>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {strategies.map((strat, idx) => (
+            <Reveal key={idx} delay={idx * 100}>
+              <div className="bg-[#030305] border border-white/5 p-8 group hover:border-[#00E5FF]/40 transition-all relative">
+                <div className="absolute inset-0 bg-gradient-to-b from-[#00E5FF]/0 to-[#00E5FF]/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <Crosshair className="w-6 h-6 text-white/30 mb-6 group-hover:text-[#00E5FF] transition-colors" />
+                <h4 className="text-xl font-bold text-white tracking-widest uppercase mb-4 flex items-center justify-between">
+                  {strat.name}
+                </h4>
+                <p className="text-gray-400 text-sm leading-relaxed">{strat.desc}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        
+        <div className="mt-12 text-center">
+          <SecondaryButton className="mx-auto">Explore All Strategies</SecondaryButton>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const LiveTrading = () => {
+  return (
+    <section className="py-24 bg-[#030305] relative overflow-hidden" id="live-trading">
+      {/* Background glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] bg-[#00E5FF]/5 rounded-full blur-[150px] pointer-events-none"></div>
+
+      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+        <Reveal>
+          <div className="text-center mb-16">
+            <div className="inline-flex items-center gap-2 px-3 py-1 bg-red-500/10 border border-red-500/30 text-red-500 text-xs font-mono uppercase mb-6 rounded">
+              <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+              Live Market Analysis
+            </div>
+            <h3 className="text-3xl md:text-5xl font-bold text-white tracking-tight mb-6">
+              SEE THE MARKET.<br/>UNDERSTAND THE DECISION.
+            </h3>
+          </div>
+        </Reveal>
+
+        <Reveal delay={200}>
+          {/* Complex Mockup UI */}
+          <div className="bg-[#050505] border border-white/10 rounded-xl overflow-hidden shadow-2xl">
+            {/* Toolbar */}
+            <div className="bg-white/[0.02] border-b border-white/10 px-4 py-3 flex justify-between items-center">
+              <div className="flex gap-4 items-center">
+                <span className="text-white font-mono font-bold text-lg">EURUSD</span>
+                <span className="text-xs text-gray-500 bg-white/5 px-2 py-1 rounded">M15</span>
+                <span className="text-xs text-gray-500 bg-white/5 px-2 py-1 rounded">H1</span>
+                <span className="text-xs text-gray-500 bg-white/5 px-2 py-1 rounded">H4</span>
+              </div>
+              <div className="flex gap-2">
+                <div className="w-8 h-8 rounded bg-white/5 flex items-center justify-center cursor-pointer hover:bg-white/10"><BarChart2 size={16} className="text-gray-400"/></div>
+                <div className="w-8 h-8 rounded bg-white/5 flex items-center justify-center cursor-pointer hover:bg-white/10"><Crosshair size={16} className="text-gray-400"/></div>
+              </div>
+            </div>
+            
+            {/* Main Area */}
+            <div className="grid lg:grid-cols-4 min-h-[400px]">
+              {/* Chart Area */}
+              <div className="lg:col-span-3 border-r border-white/10 p-6 relative flex flex-col justify-end">
+                {/* Simulated Candlesticks */}
+                <div className="absolute inset-0 p-6 flex items-end justify-around opacity-50">
+                   {[40, 60, 30, 80, 50, 70, 90, 40, 20, 50, 80, 100].map((h, i) => (
+                     <div key={i} className="flex flex-col items-center justify-end h-full">
+                        <div className={`w-px h-full ${i%2===0 ? 'bg-green-500/30' : 'bg-red-500/30'}`}></div>
+                        <div className={`w-4 ${i%2===0 ? 'bg-green-500' : 'bg-red-500'}`} style={{height: `${h}%`, marginTop: `-${h}%`}}></div>
+                     </div>
+                   ))}
+                </div>
+                {/* Overlays */}
+                <div className="relative z-10 w-full flex justify-between items-end">
+                   <div className="bg-black/80 border border-white/10 px-4 py-2 rounded">
+                      <div className="text-xs text-gray-500 font-mono uppercase mb-1">Market Commentary</div>
+                      <div className="text-sm text-white max-w-sm">"Price approaching key H4 resistance zone. Monitoring for lower timeframe structure shift before confirming bias."</div>
+                   </div>
+                </div>
+              </div>
+
+              {/* Order Panel */}
+              <div className="bg-white/[0.01] p-6 flex flex-col gap-6">
+                <div>
+                  <div className="text-xs text-gray-500 font-mono uppercase mb-2">Trade Status</div>
+                  <div className="flex justify-between items-center bg-white/5 p-3 border border-white/10">
+                    <span className="text-white text-sm">Action</span>
+                    <span className="text-yellow-500 text-sm font-mono uppercase animate-pulse">Monitoring</span>
+                  </div>
+                </div>
+                <div className="space-y-3">
+                  <div className="flex justify-between text-sm border-b border-white/5 pb-2">
+                    <span className="text-gray-500">Entry Zone</span>
+                    <span className="text-white font-mono">1.09450</span>
+                  </div>
+                  <div className="flex justify-between text-sm border-b border-white/5 pb-2">
+                    <span className="text-gray-500">Stop Loss</span>
+                    <span className="text-red-400 font-mono">1.09200</span>
+                  </div>
+                  <div className="flex justify-between text-sm border-b border-white/5 pb-2">
+                    <span className="text-gray-500">Take Profit</span>
+                    <span className="text-green-400 font-mono">1.10200</span>
+                  </div>
+                  <div className="flex justify-between text-sm pb-2">
+                    <span className="text-gray-500">Risk/Reward</span>
+                    <span className="text-[#00E5FF] font-mono">1 : 3</span>
+                  </div>
+                </div>
+                <div className="mt-auto pt-4 border-t border-white/10">
+                  <PrimaryButton className="w-full text-xs">Join Live Sessions</PrimaryButton>
+                </div>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+};
+
+
+const MarketDesk = () => {
+  return (
+    <section className="py-24 bg-[#050505] border-t border-white/5">
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+        <Reveal>
+          <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+            <div>
+              <h2 className="text-[#00E5FF] text-sm uppercase tracking-widest font-semibold mb-4">Trade Updates</h2>
+              <h3 className="text-3xl md:text-5xl font-bold text-white tracking-tight">NGL MARKET DESK</h3>
+            </div>
+            <div className="bg-white/5 border border-white/10 px-4 py-2 rounded text-xs text-gray-400 max-w-sm flex gap-3 items-start">
+              <Shield className="w-4 h-4 text-[#00E5FF] shrink-0 mt-0.5" />
+              <p>Educational market analysis — not financial advice. Past performance is not indicative of future results.</p>
+            </div>
+          </div>
+        </Reveal>
+
+        <div className="grid md:grid-cols-3 gap-6">
+          {[1, 2, 3].map((item, idx) => (
+            <Reveal key={idx} delay={idx * 150}>
+              <div className="bg-[#030305] border border-white/10 rounded overflow-hidden">
+                <div className="bg-white/5 px-6 py-3 border-b border-white/10 flex justify-between items-center">
+                  <span className="font-mono font-bold text-white text-lg">XAUUSD</span>
+                  <span className="text-xs uppercase bg-[#00E5FF]/10 text-[#00E5FF] px-2 py-1 rounded border border-[#00E5FF]/20">Setup</span>
+                </div>
+                <div className="p-6 space-y-4">
+                  <div className="flex justify-between items-center">
+                    <span className="text-gray-500 text-xs uppercase tracking-wider">Market Bias</span>
+                    <span className="text-green-400 font-mono text-sm">BULLISH</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-gray-500 text-xs uppercase tracking-wider">Condition</span>
+                    <span className="text-white text-sm">Breakout + Retest</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-gray-500 text-xs uppercase tracking-wider">R:R Target</span>
+                    <span className="text-white font-mono text-sm">1 : 3</span>
+                  </div>
+                  <div className="pt-4 border-t border-white/5 flex justify-between items-center">
+                    <span className="text-gray-500 text-xs uppercase tracking-wider">Status</span>
+                    <span className="text-yellow-500 font-mono text-sm flex items-center gap-2">
+                      <div className="w-1.5 h-1.5 bg-yellow-500 rounded-full animate-pulse"></div> WATCHING
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const Community = () => {
+  return (
+    <section className="py-24 bg-[#00E5FF] relative overflow-hidden" id="community">
+      <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik0zNiAzNHYtNGgtMnY0aC00djJoNHY0aDJ2LTRoNHYtMmgtNHptMC0zMFYwaC0ydjRoLTR2Mmg0djRoMnYtNGg0VjRoLTR6TTI2IDY0di00aC0ydjRoLTR2Mmg0djRoMnYtNGg0di0yaC00em0wLTMwdi00aC0ydjRoLTR2Mmg0djRoMnYtNGg0di0yaC00em0wLTMwdi00aC0ydjRoLTR2Mmg0djRoMnYtNGg0di0yaC00ek0xNiA2NHYtNGgtMnY0aC00djJoNHY0aDJ2LTRoNHYtMmgtNHptMC0zMHYtNGgtMnY0aC00djJoNHY0aDJ2LTRoNHYtMmgtNHptMC0zMFYwaC0ydjRoLTR2Mmg0djRoMnYtNGg0VjRoLTR6TTIgNjRWNjBINHY2aDJ2LThIMHYxMmgyem0wLTMwVjMwSDB2MTJoMnYtOGgydjZINFYzNGgtMnpNMiA0VjBIMHYxMmgyVjRoMnY2aDJWMkg0djJIMnoiIGZpbGw9IiMwMDAwMDAiIGZpbGwtb3BhY2l0eT0iMC4xIi8+PC9nPjwvc3ZnPg==')] opacity-30"></div>
+      
+      <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
+        <Reveal>
+          <h3 className="text-4xl md:text-6xl font-bold text-black tracking-tight mb-6">
+            TRADE ALONE.<br/>OR TRADE WITH A COMMUNITY.
+          </h3>
+          <p className="text-black/70 text-lg mb-10 max-w-2xl mx-auto">
+            Join a growing community of traders where members can learn, discuss market opportunities, review setups and improve their trading process together.
+          </p>
+          <div className="flex flex-col sm:flex-row justify-center gap-4">
+            <button className="bg-black text-white px-8 py-4 font-bold uppercase tracking-wider text-sm flex items-center justify-center gap-3 hover:bg-black/80 transition-colors">
+               <MessagesSquare size={18} /> Join Telegram
+            </button>
+            <button className="bg-transparent border-2 border-black text-black px-8 py-4 font-bold uppercase tracking-wider text-sm hover:bg-black/5 transition-colors">
+               Discover Community
+            </button>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+};
+
+
+const Courses = () => {
+  const plans = [
+    {
+      name: "FOUNDATION",
+      target: "For traders starting their journey.",
+      features: ["Trading fundamentals", "Market terminology", "Chart basics", "Risk management", "Trading psychology"],
+      cta: "Start Learning",
+      highlight: false
+    },
+    {
+      name: "ADVANCED",
+      target: "For traders looking to develop strategy.",
+      features: ["Advanced technical analysis", "Price action", "Market structure", "Strategy development", "Live market examples"],
+      cta: "Go Advanced",
+      highlight: true
+    },
+    {
+      name: "NGL ELITE",
+      target: "For traders wanting the complete ecosystem.",
+      features: ["Complete education", "Advanced strategies", "Live market sessions", "Community access", "Strategy resources"],
+      cta: "Join NGL Elite",
+      highlight: false
+    }
+  ];
+
+  return (
+    <section className="py-24 bg-[#030305]" id="courses">
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+        <Reveal>
+          <div className="text-center mb-16">
+            <h2 className="text-[#00E5FF] text-sm uppercase tracking-widest font-semibold mb-4">Education Tiers</h2>
+            <h3 className="text-3xl md:text-5xl font-bold text-white tracking-tight">YOUR TRADING JOURNEY<br/>STARTS HERE.</h3>
+          </div>
+        </Reveal>
+
+        <div className="grid md:grid-cols-3 gap-8 items-center">
+          {plans.map((plan, idx) => (
+            <Reveal key={idx} delay={idx * 150}>
+              <div className={`p-8 border ${plan.highlight ? 'bg-gradient-to-b from-[#00E5FF]/10 to-transparent border-[#00E5FF] shadow-[0_0_30px_rgba(0,229,255,0.1)] relative scale-105 z-10' : 'bg-white/[0.02] border-white/10'}`}>
+                {plan.highlight && (
+                  <div className="absolute top-0 left-1/2 -translate-x-1/2 bg-[#00E5FF] text-black text-xs font-bold uppercase tracking-widest py-1 px-4 -translate-y-1/2">Most Popular</div>
+                )}
+                <h4 className="text-2xl font-bold text-white mb-2">{plan.name}</h4>
+                <p className="text-gray-400 text-sm mb-8 h-10">{plan.target}</p>
+                <ul className="space-y-4 mb-8">
+                  {plan.features.map((f, i) => (
+                    <li key={i} className="flex items-start gap-3 text-sm text-gray-300">
+                      <CheckCircle2 className="w-5 h-5 text-[#00E5FF] shrink-0" /> {f}
+                    </li>
+                  ))}
+                </ul>
+                {plan.highlight ? (
+                  <PrimaryButton className="w-full">{plan.cta}</PrimaryButton>
+                ) : (
+                  <SecondaryButton className="w-full">{plan.cta}</SecondaryButton>
+                )}
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const Testimonials = () => {
+  return (
+    <section className="py-24 bg-[#050505] border-y border-white/5 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+        <Reveal>
+          <div className="text-center mb-16">
+            <h3 className="text-3xl md:text-5xl font-bold text-white tracking-tight mb-4">
+              TRADERS. EXPERIENCES. PROGRESS.
+            </h3>
+            <p className="text-gray-500">Real feedback from the NGL Trader community.</p>
+          </div>
+        </Reveal>
+        
+        <div className="grid md:grid-cols-3 gap-6">
+          {[1, 2, 3].map((_, idx) => (
+            <Reveal key={idx} delay={idx * 150}>
+               <div className="bg-[#030305] border border-white/10 p-8 rounded-xl relative">
+                  <div className="text-[#00E5FF] text-4xl font-serif absolute top-4 left-4 opacity-20">"</div>
+                  <p className="text-gray-300 text-sm leading-relaxed mb-6 relative z-10 italic">
+                    [Placeholder for genuine student testimonial. NGL Trader emphasizes authentic feedback only. Awaiting verified reviews to populate this section.]
+                  </p>
+                  <div className="flex items-center gap-4">
+                     <div className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-gray-400">
+                        <Users size={16} />
+                     </div>
+                     <div>
+                       <div className="text-white font-bold text-sm">NGL Member</div>
+                       <div className="text-gray-500 text-xs">Trading Student</div>
+                     </div>
+                  </div>
+               </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const FAQ = () => {
+  const faqs = [
+    { q: "What is NGL Trader?", a: "NGL Trader is a premium educational platform and community dedicated to teaching structured trading methodologies, market analysis, and disciplined execution." },
+    { q: "Is NGL Trader suitable for beginners?", a: "Yes, our Foundation course is specifically designed for beginners to build a solid understanding of market mechanics before moving to advanced concepts." },
+    { q: "Do you guarantee trading profits?", a: "Absolutely not. Trading involves substantial risk and no strategy or educational program can guarantee profits. We teach methodology, not guaranteed outcomes." },
+    { q: "What markets do you cover?", a: "Our educational concepts apply broadly to Forex, Indices, and Crypto, focusing on price action and market structure universally applicable to liquid markets." },
+    { q: "Do you provide trading signals?", a: "We provide educational market analysis (the 'NGL Market Desk') to demonstrate how strategies are applied in real-time, but these are for educational purposes, not financial advice." }
+  ];
+
+  const [openIdx, setOpenIdx] = useState(null);
+
+  return (
+    <section className="py-24 bg-[#030305]">
+      <div className="max-w-3xl mx-auto px-6 md:px-12">
+        <Reveal>
+          <h3 className="text-3xl md:text-4xl font-bold text-white text-center mb-12 tracking-tight">FREQUENTLY ASKED QUESTIONS</h3>
+        </Reveal>
+        
+        <div className="space-y-4">
+          {faqs.map((faq, idx) => (
+            <Reveal key={idx} delay={idx * 100}>
+              <div 
+                className={`border border-white/10 transition-colors duration-300 ${openIdx === idx ? 'bg-white/5 border-[#00E5FF]/30' : 'bg-transparent'}`}
+              >
+                <button 
+                  className="w-full text-left px-6 py-4 flex justify-between items-center text-white font-semibold"
+                  onClick={() => setOpenIdx(openIdx === idx ? null : idx)}
+                >
+                  {faq.q}
+                  <ChevronDown className={`transition-transform duration-300 text-[#00E5FF] ${openIdx === idx ? 'rotate-180' : ''}`} size={20} />
+                </button>
+                <div 
+                  className={`overflow-hidden transition-all duration-300 px-6 ${openIdx === idx ? 'max-h-40 pb-4 opacity-100' : 'max-h-0 opacity-0'}`}
+                >
+                  <p className="text-gray-400 text-sm leading-relaxed">{faq.a}</p>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+
+const FinalCTA = () => {
+  return (
+    <section className="py-32 bg-[#050505] relative overflow-hidden border-t border-white/5">
+      <div className="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none">
+         <NglLogo className="scale-[5]" />
+      </div>
+      
+      <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
+        <Reveal>
+          <h2 className="text-4xl md:text-6xl font-bold text-white tracking-tighter mb-6">
+            YOUR NEXT TRADE STARTS WITH YOUR NEXT DECISION.
+          </h2>
+          <p className="text-xl text-gray-400 mb-10 font-mono uppercase tracking-widest">
+            Learn. Analyze. Execute. Improve.
+          </p>
+          <div className="flex flex-col sm:flex-row justify-center gap-4">
+            <PrimaryButton className="px-12 py-4 text-base">Join NGL Trader</PrimaryButton>
+            <SecondaryButton className="px-12 py-4 text-base">Explore Education</SecondaryButton>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+};
+
+const Footer = () => {
+  return (
+    <footer className="bg-[#030305] border-t border-white/10 pt-16 pb-8">
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+          <div className="col-span-1 md:col-span-2">
+            <NglLogo className="mb-6" />
+            <p className="text-gray-500 text-sm max-w-sm mb-6">
+              A modern trading ecosystem built for traders who want to understand the market, develop real skills and trade with discipline.
+            </p>
+            <div className="flex gap-4">
+              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-[#00E5FF] hover:text-black transition-colors">
+                <Instagram size={18} />
+              </a>
+              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-[#00E5FF] hover:text-black transition-colors">
+                <Youtube size={18} />
+              </a>
+              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-[#00E5FF] hover:text-black transition-colors">
+                <MessagesSquare size={18} />
+              </a>
+            </div>
+          </div>
+          
+          <div>
+            <h4 className="text-white font-bold tracking-widest text-sm uppercase mb-6">Navigation</h4>
+            <ul className="space-y-3">
+              {['Home', 'About', 'Education', 'Strategies', 'Live Trading', 'Community', 'Courses'].map(link => (
+                <li key={link}>
+                  <a href={`#${link.toLowerCase().replace(' ', '-')}`} className="text-gray-400 text-sm hover:text-[#00E5FF] transition-colors">{link}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="text-white font-bold tracking-widest text-sm uppercase mb-6">Legal</h4>
+            <ul className="space-y-3">
+              {['Terms & Conditions', 'Privacy Policy', 'Risk Disclosure', 'Contact'].map(link => (
+                <li key={link}>
+                  <a href="#" className="text-gray-400 text-sm hover:text-[#00E5FF] transition-colors">{link}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="border-t border-white/10 pt-8 text-xs text-gray-600 leading-relaxed text-justify">
+          <span className="font-bold text-gray-500 uppercase block mb-2">High Risk Warning:</span>
+          Trading financial markets on margin carries a high level of risk and may not be suitable for all investors. The high degree of leverage can work against you as well as for you. Before deciding to trade foreign exchange or any other financial instrument you should carefully consider your investment objectives, level of experience, and risk appetite. The possibility exists that you could sustain a loss of some or all of your initial investment and therefore you should not invest money that you cannot afford to lose. Educational content and market analysis provided by NGL Trader are for informational and educational purposes only and should not be considered financial advice or a guarantee of future results.
+        </div>
+        
+        <div className="mt-8 text-center text-gray-500 text-xs">
+          &copy; {new Date().getFullYear()} NGL TRADER. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+
+export default function App() {
+  return (
+    <div className="bg-[#050505] text-gray-300 font-sans min-h-screen overflow-x-hidden selection:bg-[#00E5FF]/30">
+      <Navbar />
+      <main>
+        <Hero />
+        <Stats />
+        <WhyNGL />
+        <About />
+        <EducationJourney />
+        <Strategies />
+        <LiveTrading />
+        <MarketDesk />
+        <Community />
+        <Courses />
+        <Testimonials />
+        <FAQ />
+        <FinalCTA />
+      </main>
+      <Footer />
+    </div>
+  );
+}
