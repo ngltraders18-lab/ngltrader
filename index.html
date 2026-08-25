@@ -237,19 +237,33 @@ const StarfieldCanvas = () => {
         ctx.fill();
       });
 
-      // Draw Constellation Lines between stars near cursor
+      // Draw Interactive "Web" / Constellation Lines
       for (let i = 0; i < stars.length; i++) {
+        // Calculate distance to mouse for web connection
+        const distToMouse = Math.sqrt(Math.pow(mouse.x - stars[i].x, 2) + Math.pow(mouse.y - stars[i].y, 2));
+        
+        // 1. Draw line from mouse to nearby stars (Spider-web effect)
+        if (distToMouse < 220) {
+          const mouseLineAlpha = (1 - distToMouse / 220) * 0.7;
+          ctx.beginPath();
+          ctx.moveTo(stars[i].x, stars[i].y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.strokeStyle = `rgba(${colors.primaryRgb}, ${mouseLineAlpha})`;
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+        }
+
+        // 2. Connect stars to each other if near mouse
         for (let j = i + 1; j < stars.length; j++) {
           const dx = stars[i].x - stars[j].x;
           const dy = stars[i].y - stars[j].y;
           const dist = Math.sqrt(dx * dx + dy * dy);
 
           // Only connect if close enough
-          if (dist < 90) {
+          if (dist < 100) {
             // Also check distance to mouse to only draw lines near interaction point
-            const mDist = Math.sqrt(Math.pow(mouse.x - stars[i].x, 2) + Math.pow(mouse.y - stars[i].y, 2));
-            if (mDist < 250) {
-              const lineAlpha = (1 - dist / 90) * (1 - mDist / 250) * 0.4;
+            if (distToMouse < 300) {
+              const lineAlpha = (1 - dist / 100) * (1 - distToMouse / 300) * 0.5;
               ctx.beginPath();
               ctx.moveTo(stars[i].x, stars[i].y);
               ctx.lineTo(stars[j].x, stars[j].y);
@@ -386,17 +400,17 @@ const Navbar = () => {
       <div className="w-full max-w-7xl flex justify-between items-center gap-4 pointer-events-auto">
         
         {/* Brand Logo - Left Aligned */}
-        <a href="#hero" className="z-50 shrink-0 backdrop-blur-xl bg-[#0a0c10]/80 border border-white/10 px-4 py-2.5 rounded-full hover:border-white/30 transition-all flex items-center">
+        <a href="#hero" className="z-50 shrink-0 backdrop-blur-xl bg-white/[0.03] border border-white/10 px-4 py-2.5 rounded-full hover:border-white/30 transition-all flex items-center">
           <NglLogo className="h-6 sm:h-7" />
         </a>
 
         {/* Floating Pill Glass Header Navigation Bar (Referencing image_cce5cb.png) */}
         <nav 
           style={{
-            borderColor: scrolled ? `${colors.primary}40` : 'rgba(255, 255, 255, 0.12)',
-            boxShadow: scrolled ? `0 8px 32px 0 rgba(0, 0, 0, 0.6), 0 0 20px ${colors.primary}20` : '0 8px 32px 0 rgba(0,0,0,0.4)'
+            borderColor: scrolled ? `${colors.primary}50` : 'rgba(255, 255, 255, 0.15)',
+            boxShadow: scrolled ? `0 8px 32px 0 rgba(0, 0, 0, 0.4), 0 0 20px ${colors.primary}30` : '0 8px 32px 0 rgba(0,0,0,0.3), inset 0 1px 0 0 rgba(255,255,255,0.05)'
           }}
-          className="hidden md:flex items-center gap-1 lg:gap-2 px-6 py-2.5 rounded-full bg-[#111318]/90 backdrop-blur-2xl border transition-all duration-300"
+          className="hidden md:flex items-center gap-1 lg:gap-2 px-6 py-2.5 rounded-full bg-white/[0.03] backdrop-blur-3xl border transition-all duration-300"
         >
           {navLinks.map((link) => (
             <a 
@@ -416,14 +430,14 @@ const Navbar = () => {
             <button
               onClick={() => setShowThemePicker(!showThemePicker)}
               title="Switch Visual Theme"
-              className="p-3 rounded-full bg-[#0a0c10]/80 border border-white/10 text-white backdrop-blur-xl hover:bg-white/10 hover:border-white/30 transition-all flex items-center justify-center shadow-lg"
+              className="p-3 rounded-full bg-white/[0.03] border border-white/10 text-white backdrop-blur-3xl hover:bg-white/10 hover:border-white/30 transition-all flex items-center justify-center shadow-lg"
             >
               <Palette size={18} style={{ color: colors.primary }} />
             </button>
 
             {/* Dropdown Theme Menu */}
             {showThemePicker && (
-              <div className="absolute right-0 mt-4 w-56 rounded-2xl bg-[#0a0c10]/95 border border-white/15 backdrop-blur-2xl shadow-2xl p-2 z-50 overflow-hidden transform origin-top-right transition-all animate-in fade-in zoom-in-95 duration-200">
+              <div className="absolute right-0 mt-4 w-56 rounded-2xl bg-[#0a0c10]/80 border border-white/15 backdrop-blur-3xl shadow-2xl p-2 z-50 overflow-hidden transform origin-top-right transition-all animate-in fade-in zoom-in-95 duration-200">
                 <div className="text-[10px] uppercase font-mono tracking-wider text-gray-400 px-3 py-2 border-b border-white/10 mb-2 flex items-center gap-2">
                    <Monitor size={12}/> Platform Theme
                 </div>
@@ -458,12 +472,12 @@ const Navbar = () => {
             )}
           </div>
 
-          <PrimaryButton className="px-6 py-2.5 text-[11px] bg-[#0a0c10]/80 shadow-lg">Join NGL</PrimaryButton>
+          <PrimaryButton className="px-6 py-2.5 text-[11px] shadow-lg">Join NGL</PrimaryButton>
         </div>
 
         {/* Mobile Hamburger Toggle */}
         <button 
-          className="md:hidden text-white z-50 p-3 rounded-full bg-[#0a0c10]/80 border border-white/10 backdrop-blur-xl shadow-lg" 
+          className="md:hidden text-white z-50 p-3 rounded-full bg-white/[0.03] border border-white/10 backdrop-blur-3xl shadow-lg" 
           onClick={() => setIsOpen(!isOpen)}
         >
           {isOpen ? <X size={20} /> : <Menu size={20} />}
@@ -888,39 +902,114 @@ const LiveTrading = () => {
   );
 };
 
+const IconX = ({ className }) => (
+  <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 24.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+  </svg>
+);
+
+const IconDiscord = ({ className }) => (
+  <svg className={className} fill="currentColor" viewBox="0 0 24 24">
+    <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/>
+  </svg>
+);
+
 const Community = () => {
   const { colors } = useContext(ThemeContext);
 
-  return (
-    <section className="py-24 relative z-10 overflow-hidden" id="community">
-      <div className="max-w-5xl mx-auto px-6 text-center">
-        <Reveal>
-          <div className="bg-[#0a0c10]/80 border border-white/10 backdrop-blur-3xl p-10 md:p-16 rounded-[2.5rem] relative shadow-2xl">
-            {/* Inner Glow */}
-            <div className="absolute inset-0 rounded-[2.5rem] pointer-events-none opacity-20 transition-colors duration-700" style={{ boxShadow: `inset 0 0 80px ${colors.primary}` }}></div>
-            
-            <div className="relative z-10">
-              <h3 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white tracking-tight mb-6">
-                TRADE ALONE.<br/>OR GROW WITH A COMMUNITY.
-              </h3>
-              <p className="text-gray-400 text-sm md:text-base max-w-xl mx-auto mb-10 font-light leading-relaxed">
-                Connect with serious traders daily. Share trade breakdowns, discuss macro economics, and refine your market edge in a focused environment.
-              </p>
+  const socialLinks = [
+    {
+      name: 'Telegram',
+      handle: '@ngltrader',
+      desc: 'Real-time trading signals and market analysis',
+      icon: <Send size={22} className="text-white" />,
+      bgColor: '#0088cc',
+      btnClass: 'bg-[#0088cc]/10 border-[#0088cc]/30 text-white hover:bg-[#0088cc]/20 hover:border-[#0088cc]/60'
+    },
+    {
+      name: 'YouTube',
+      handle: '@NGLTrader',
+      desc: 'Educational content and market breakdowns',
+      icon: <Youtube size={22} className="text-white" />,
+      bgColor: '#ff0000',
+      btnClass: 'bg-[#ff0000]/10 border-[#ff0000]/30 text-white hover:bg-[#ff0000]/20 hover:border-[#ff0000]/60'
+    },
+    {
+      name: 'X',
+      handle: '@NGLTrader',
+      desc: 'Market updates and quick insights',
+      icon: <IconX className="w-5 h-5 text-white" />,
+      bgColor: '#000000',
+      btnClass: 'bg-white/5 border-white/10 text-white hover:bg-white/15 hover:border-white/30',
+      iconBorder: 'border border-white/20'
+    },
+    {
+      name: 'Instagram',
+      handle: '@ngl.trader',
+      desc: 'Behind the scenes and lifestyle content',
+      icon: <Instagram size={22} className="text-white" />,
+      bgColor: '#e1306c',
+      btnClass: 'bg-[#e1306c]/10 border-[#e1306c]/30 text-white hover:bg-[#e1306c]/20 hover:border-[#e1306c]/60'
+    },
+    {
+      name: 'Discord',
+      handle: 'NGL Trader',
+      desc: 'Join our community for live discussions and trading chat',
+      icon: <IconDiscord className="w-6 h-6 text-white" />,
+      bgColor: '#5865F2',
+      btnClass: 'bg-[#5865F2]/10 border-[#5865F2]/30 text-white hover:bg-[#5865F2]/20 hover:border-[#5865F2]/60'
+    }
+  ];
 
-              <div className="flex flex-col sm:flex-row justify-center gap-4">
-                <button 
-                  style={{ backgroundColor: colors.primary, color: '#000' }}
-                  className="font-bold px-8 py-4 rounded-full text-xs uppercase tracking-widest flex items-center justify-center gap-3 hover:opacity-90 transition-opacity shadow-[0_0_20px_rgba(0,0,0,0.5)]"
-                >
-                  <Send size={16} /> Join Telegram
-                </button>
-                <SecondaryButton className="py-4">
-                  <Globe size={16} /> Member Portal
-                </SecondaryButton>
-              </div>
-            </div>
+  return (
+    <section className="py-24 lg:py-32 relative z-10 overflow-hidden" id="community">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        
+        <Reveal>
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h3 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-4" style={{ color: colors.primary }}>
+              Connect With Us
+            </h3>
+            <p className="text-gray-400 text-sm md:text-base font-light leading-relaxed">
+              Join our growing community across all platforms for exclusive content and insights
+            </p>
           </div>
         </Reveal>
+
+        {/* 5-Column Social Grid mimicking image_cd010e.png */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+          {socialLinks.map((social, idx) => (
+            <Reveal key={idx} delay={idx * 100}>
+              <div className="bg-[#0a0c10]/80 border border-white/10 backdrop-blur-3xl p-6 rounded-2xl h-full flex flex-col transition-all hover:border-white/20 hover:-translate-y-1 hover:shadow-xl group">
+                
+                {/* Header (Icon + Name) */}
+                <div className="flex items-center gap-4 mb-5">
+                  <div 
+                    className={`w-12 h-12 rounded-xl flex items-center justify-center shadow-lg shrink-0 ${social.iconBorder || ''}`}
+                    style={{ backgroundColor: social.bgColor }}
+                  >
+                    {social.icon}
+                  </div>
+                  <div className="overflow-hidden">
+                    <h4 className="text-white font-bold text-base">{social.name}</h4>
+                    <p className="text-gray-400 text-xs truncate">{social.handle}</p>
+                  </div>
+                </div>
+                
+                {/* Description */}
+                <p className="text-gray-400 text-[13px] leading-relaxed mb-6 flex-grow font-light">
+                  {social.desc}
+                </p>
+                
+                {/* Platform Button */}
+                <button className={`w-full py-2.5 rounded-lg border text-xs font-semibold tracking-wide transition-all duration-300 ${social.btnClass}`}>
+                  Follow on {social.name}
+                </button>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+
       </div>
     </section>
   );
@@ -1013,8 +1102,8 @@ const Footer = () => {
   const { colors } = useContext(ThemeContext);
 
   return (
-    <footer className="bg-[#040508] border-t border-white/5 pt-20 pb-10 relative z-10">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
+    <footer className="bg-white/[0.02] backdrop-blur-3xl border-t border-white/10 pt-20 pb-10 relative z-10 shadow-[0_-10px_40px_rgba(0,0,0,0.3)]">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-20">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 mb-16">
           <NglLogo className="h-6 opacity-80" />
           <div className="flex flex-wrap gap-x-8 gap-y-4 text-[11px] uppercase font-mono tracking-widest text-gray-500">
