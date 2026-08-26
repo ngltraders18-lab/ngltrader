@@ -133,7 +133,7 @@
                 <a href="#about" class="text-sm font-sans font-semibold text-gray-300 hover:text-white transition-all">Services</a>
                 <a href="#platforms" class="text-sm font-sans font-semibold text-gray-300 hover:text-white transition-all">Platforms</a>
                 <a href="#community" class="text-sm font-sans font-semibold text-gray-300 hover:text-white transition-all">Social</a>
-                <a href="#courses" class="text-sm font-sans font-semibold text-gray-300 hover:text-white transition-all">Giveaway</a>
+                <a href="javascript:void(0)" onclick="showGiveawayPage()" class="text-sm font-sans font-semibold text-gray-300 hover:text-white transition-all">Giveaway</a>
             </nav>
 
             <!-- Right Action -->
@@ -154,20 +154,23 @@
     <!-- Mobile Fullscreen Menu -->
     <div id="mobile-menu" class="fixed inset-0 bg-[#040508]/98 backdrop-blur-3xl z-40 flex flex-col pt-32 px-8 translate-x-full transition-transform duration-500 md:hidden">
         <div class="flex flex-col gap-2">
-            <a href="#hero" class="mobile-link text-2xl font-light text-white py-4 border-b border-white/10 uppercase tracking-widest flex justify-between items-center"><span>Home</span> <i data-lucide="chevron-right" class="text-gray-500 w-5 h-5"></i></a>
-            <a href="#about" class="mobile-link text-2xl font-light text-white py-4 border-b border-white/10 uppercase tracking-widest flex justify-between items-center"><span>Services</span> <i data-lucide="chevron-right" class="text-gray-500 w-5 h-5"></i></a>
-            <a href="#platforms" class="mobile-link text-2xl font-light text-white py-4 border-b border-white/10 uppercase tracking-widest flex justify-between items-center"><span>Platforms</span> <i data-lucide="chevron-right" class="text-gray-500 w-5 h-5"></i></a>
-            <a href="#community" class="mobile-link text-2xl font-light text-white py-4 border-b border-white/10 uppercase tracking-widest flex justify-between items-center"><span>Social</span> <i data-lucide="chevron-right" class="text-gray-500 w-5 h-5"></i></a>
-            <a href="#courses" class="mobile-link text-2xl font-light text-white py-4 border-b border-white/10 uppercase tracking-widest flex justify-between items-center"><span>Giveaway</span> <i data-lucide="chevron-right" class="text-gray-500 w-5 h-5"></i></a>
+            <a href="#hero" class="mobile-link text-2xl font-light text-white py-4 border-b border-white/10 uppercase tracking-widest flex justify-between items-center" onclick="showHome()"><span>Home</span> <i data-lucide="chevron-right" class="text-gray-500 w-5 h-5"></i></a>
+            <a href="#about" class="mobile-link text-2xl font-light text-white py-4 border-b border-white/10 uppercase tracking-widest flex justify-between items-center" onclick="showHome()"><span>Services</span> <i data-lucide="chevron-right" class="text-gray-500 w-5 h-5"></i></a>
+            <a href="#platforms" class="mobile-link text-2xl font-light text-white py-4 border-b border-white/10 uppercase tracking-widest flex justify-between items-center" onclick="showHome()"><span>Platforms</span> <i data-lucide="chevron-right" class="text-gray-500 w-5 h-5"></i></a>
+            <a href="#community" class="mobile-link text-2xl font-light text-white py-4 border-b border-white/10 uppercase tracking-widest flex justify-between items-center" onclick="showHome()"><span>Social</span> <i data-lucide="chevron-right" class="text-gray-500 w-5 h-5"></i></a>
+            <a href="javascript:void(0)" class="mobile-link text-2xl font-light text-white py-4 border-b border-white/10 uppercase tracking-widest flex justify-between items-center" onclick="showGiveawayPage()"><span>Giveaway</span> <i data-lucide="chevron-right" class="text-gray-500 w-5 h-5"></i></a>
         </div>
         <div class="mt-auto mb-12">
-            <button class="w-full glass-panel py-4 rounded-xl uppercase tracking-wider font-bold text-sm text-[#00E5FF] border-[#00E5FF]/60 bg-[#00E5FF]/10">Join NGL Trader</button>
+            <button class="w-full glass-panel py-4 rounded-xl uppercase tracking-wider font-bold text-sm text-[#00E5FF] border-[#00E5FF]/60 bg-[#00E5FF]/10 hover:bg-[#00E5FF] hover:text-black transition-all">Join NGL Trader</button>
         </div>
     </div>
 
     <!-- MAIN CONTENT -->
     <main class="relative z-10 flex flex-col gap-0">
         
+        <!-- HOME PAGE VIEW (Wraps all landing page content) -->
+        <div id="view-home" class="flex flex-col gap-0 transition-opacity duration-500">
+
         <!-- HERO SECTION -->
         <section id="hero" class="relative min-h-screen flex items-center pt-28 pb-16 overflow-hidden">
             <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10 w-full grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
@@ -335,43 +338,6 @@
             </div>
         </section>
 
-        <!-- SOCIAL / COMMUNITY SECTION -->
-        <section class="py-24 lg:py-32 relative z-10 border-t border-white/5" id="community">
-            <div class="max-w-7xl mx-auto px-6 lg:px-8">
-                <div class="text-center max-w-3xl mx-auto mb-16 reveal-element">
-                    <h3 class="text-3xl md:text-5xl font-bold tracking-tight mb-4 text-[#00E5FF]">Connect With Us</h3>
-                    <p class="text-gray-400 text-sm md:text-base font-light">Join our growing community across all platforms for exclusive content and insights</p>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
-                    <div class="glass-panel p-6 rounded-2xl flex flex-col reveal-element">
-                        <div class="flex items-center gap-4 mb-5"><div class="w-12 h-12 rounded-xl flex items-center justify-center bg-[#0088cc]"><i data-lucide="send" class="w-5 h-5 text-white"></i></div><div><h4 class="text-white font-bold">Telegram</h4><p class="text-gray-400 text-xs">@ngltrader</p></div></div>
-                        <p class="text-gray-400 text-[13px] mb-6 flex-grow font-light">Real-time trading signals and market analysis</p>
-                        <button class="w-full py-2.5 rounded-lg border text-xs font-semibold bg-[#0088cc]/10 border-[#0088cc]/30 text-white">Follow on Telegram</button>
-                    </div>
-                    <div class="glass-panel p-6 rounded-2xl flex flex-col reveal-element">
-                        <div class="flex items-center gap-4 mb-5"><div class="w-12 h-12 rounded-xl flex items-center justify-center bg-[#ff0000]"><i data-lucide="youtube" class="w-6 h-6 text-white"></i></div><div><h4 class="text-white font-bold">YouTube</h4><p class="text-gray-400 text-xs">@NGLTrader</p></div></div>
-                        <p class="text-gray-400 text-[13px] mb-6 flex-grow font-light">Educational content and market breakdowns</p>
-                        <button class="w-full py-2.5 rounded-lg border text-xs font-semibold bg-[#ff0000]/10 border-[#ff0000]/30 text-white">Follow on YouTube</button>
-                    </div>
-                    <div class="glass-panel p-6 rounded-2xl flex flex-col reveal-element">
-                        <div class="flex items-center gap-4 mb-5"><div class="w-12 h-12 rounded-xl flex items-center justify-center bg-black border border-white/20"><svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 24.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div><div><h4 class="text-white font-bold">X</h4><p class="text-gray-400 text-xs">@NGLTrader</p></div></div>
-                        <p class="text-gray-400 text-[13px] mb-6 flex-grow font-light">Market updates and quick insights</p>
-                        <button class="w-full py-2.5 rounded-lg border text-xs font-semibold bg-white/5 border-white/10 text-white">Follow on X</button>
-                    </div>
-                    <div class="glass-panel p-6 rounded-2xl flex flex-col reveal-element">
-                        <div class="flex items-center gap-4 mb-5"><div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background: linear-gradient(45deg, #f09433, #e6683c, #dc2743);"><i data-lucide="instagram" class="w-5 h-5 text-white"></i></div><div><h4 class="text-white font-bold">Instagram</h4><p class="text-gray-400 text-xs">@ngl.trader</p></div></div>
-                        <p class="text-gray-400 text-[13px] mb-6 flex-grow font-light">Behind the scenes and lifestyle content</p>
-                        <button class="w-full py-2.5 rounded-lg border text-xs font-semibold bg-[#e1306c]/10 border-[#e1306c]/30 text-white">Follow on Instagram</button>
-                    </div>
-                    <div class="glass-panel p-6 rounded-2xl flex flex-col reveal-element">
-                        <div class="flex items-center gap-4 mb-5"><div class="w-12 h-12 rounded-xl flex items-center justify-center bg-[#5865F2]"><svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg></div><div><h4 class="text-white font-bold">Discord</h4><p class="text-gray-400 text-xs">NGL Trader</p></div></div>
-                        <p class="text-gray-400 text-[13px] mb-6 flex-grow font-light">Join our community for live discussions and trading chat</p>
-                        <button class="w-full py-2.5 rounded-lg border text-xs font-semibold bg-[#5865F2]/10 border-[#5865F2]/30 text-white">Follow on Discord</button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <!-- BEST TRADING PLATFORMS -->
         <section class="py-24 relative z-10 border-t border-white/5" id="platforms">
             <div class="max-w-7xl mx-auto px-6 md:px-12">
@@ -404,7 +370,7 @@
 
                 <div class="text-center max-w-3xl mx-auto mb-10 reveal-element"><h3 class="text-2xl font-bold tracking-tight mb-2 text-[#00E5FF]">Recommended</h3></div>
                 <div class="max-w-md mx-auto glass-panel p-8 rounded-3xl border border-[#00E5FF] shadow-[0_0_30px_rgba(0,229,255,0.1)] flex flex-col items-center reveal-element">
-                    <div class="w-16 h-16 rounded-2xl mb-4 bg-gradient-to-br from-teal-400 to-emerald-600 flex items-center justify-center"></div>
+                    <div class="w-16 h-16 rounded-2xl mb-4 bg-gradient-to-br from-teal-400 to-emerald-600 flex items-center justify-center"><i data-lucide="layers" class="text-white w-6 h-6"></i></div>
                     <h4 class="text-xl font-bold text-white mb-3">FundedFirm</h4>
                     <p class="text-center text-gray-400 text-sm mb-6 font-light">Start your trading journey today</p>
                     <button class="w-full py-3 rounded-xl font-bold text-sm text-black bg-[#00E5FF]">Signup</button>
@@ -421,56 +387,250 @@
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <div class="glass-panel p-8 rounded-2xl relative border border-[#a855f7]/40 flex flex-col reveal-element">
-                        <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#040508] px-4 py-1 text-[9px] font-bold uppercase border border-[#a855f7]/50 rounded-full text-[#a855f7]">EARLY ACCESS</div>
-                        <h4 class="text-xl font-bold text-white text-center mt-2 mb-2 uppercase">TradinJournal</h4>
-                        <p class="text-gray-400 text-xs text-center border-b border-white/10 pb-4 mb-6">AI-Powered Trading Journal</p>
+                    <!-- Arsenal Card 1: AI MT5 Bot -->
+                    <div class="glass-panel p-8 rounded-2xl relative border border-[#00E5FF]/40 flex flex-col reveal-element shadow-[0_0_20px_rgba(0,229,255,0.05)]">
+                        <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#040508] px-4 py-1 text-[9px] font-bold uppercase border border-[#00E5FF]/50 rounded-full text-[#00E5FF]">EARLY ACCESS</div>
+                        <h4 class="text-xl font-bold text-white text-center mt-2 mb-2 uppercase">MT5 ALGO AI BOT</h4>
+                        <p class="text-gray-400 text-xs text-center border-b border-white/10 pb-4 mb-6">Automated Trading Execution</p>
                         <ul class="space-y-3 text-xs text-gray-300 flex-grow font-light">
-                            <li>• Auto-sync trades from MT5 brokers</li>
-                            <li>• AI behavioral scoring & coaching</li>
-                            <li>• 50+ performance metrics & analytics</li>
-                            <li>• Trade replay with chart visualization</li>
+                            <li class="flex items-start gap-2"><i data-lucide="cpu" class="w-3.5 h-3.5 text-[#00E5FF] shrink-0 mt-0.5"></i> Custom MT5 algorithm setups</li>
+                            <li class="flex items-start gap-2"><i data-lucide="zap" class="w-3.5 h-3.5 text-[#00E5FF] shrink-0 mt-0.5"></i> AI parameter optimization</li>
+                            <li class="flex items-start gap-2"><i data-lucide="clock" class="w-3.5 h-3.5 text-[#00E5FF] shrink-0 mt-0.5"></i> 24/5 market scanning</li>
+                            <li class="flex items-start gap-2"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#00E5FF] shrink-0 mt-0.5"></i> Auto risk & drawdown management</li>
                         </ul>
-                        <button class="w-full py-3 rounded-xl font-bold text-sm text-white mt-8 bg-[#a855f7]">Open Journal</button>
+                        <button class="w-full py-3 rounded-xl font-bold text-sm text-black mt-8 bg-[#00E5FF] hover:bg-[#00E5FF]/90 transition-all shadow-[0_0_15px_rgba(0,229,255,0.3)]">Explore Bot</button>
                     </div>
-                    <div class="glass-panel p-8 rounded-2xl relative border border-white/5 flex flex-col reveal-element">
-                        <h4 class="text-xl font-bold text-white text-center mt-2 mb-2 uppercase text-[#00E5FF]">VIP SIGNALS</h4>
+
+                    <!-- Arsenal Card 2: VIP Signals -->
+                    <div class="glass-panel p-8 rounded-2xl relative border border-white/5 flex flex-col reveal-element hover:border-[#EAB308]/40 transition-all group">
+                        <h4 class="text-xl font-bold text-white text-center mt-2 mb-2 uppercase group-hover:text-[#EAB308] transition-colors">VIP SIGNALS</h4>
                         <p class="text-gray-400 text-xs text-center border-b border-white/10 pb-4 mb-6">Exclusive trading signals with High accuracy</p>
                         <ul class="space-y-3 text-xs text-gray-300 flex-grow font-light">
-                            <li>• Real-time market alerts</li>
-                            <li>• Entry & exit points</li>
-                            <li>• Risk management</li>
-                            <li>• 24/7 support</li>
+                            <li class="flex items-start gap-2"><span class="text-gray-500 shrink-0">•</span> Real-time market alerts</li>
+                            <li class="flex items-start gap-2"><span class="text-gray-500 shrink-0">•</span> Entry & exit points</li>
+                            <li class="flex items-start gap-2"><span class="text-gray-500 shrink-0">•</span> Risk management</li>
+                            <li class="flex items-start gap-2"><span class="text-gray-500 shrink-0">•</span> 24/7 support</li>
                         </ul>
-                        <button class="w-full py-3 rounded-xl font-bold text-sm text-black mt-8 bg-[#00E5FF]">Get Access</button>
+                        <button onclick="showVipPage()" class="w-full py-3 rounded-xl font-bold text-sm text-[#EAB308] mt-8 border border-[#EAB308]/50 bg-[#EAB308]/10 hover:bg-[#EAB308] hover:text-black transition-all">Get Access</button>
                     </div>
-                    <div class="glass-panel p-8 rounded-2xl relative border border-white/5 flex flex-col reveal-element">
-                        <h4 class="text-xl font-bold text-white text-center mt-2 mb-2 uppercase text-[#00E5FF]">MASTER TRADER COURSE</h4>
-                        <p class="text-gray-400 text-xs text-center border-b border-white/10 pb-4 mb-6">Complete trading education from market experts</p>
+
+                    <!-- Arsenal Card 3: Master Trader Course -->
+                    <div class="glass-panel p-8 rounded-2xl relative border border-[#EAB308]/30 flex flex-col reveal-element shadow-[0_0_20px_rgba(234,179,8,0.05)] hover:border-[#EAB308]/60 transition-all">
+                        <h4 class="text-xl font-bold text-white text-center mt-2 mb-2 uppercase">MASTER TRADER</h4>
+                        <p class="text-gray-400 text-xs text-center border-b border-white/10 pb-4 mb-6">Complete market education <br><span class="text-[#EAB308] font-bold mt-1 block">Value: $150</span></p>
                         <ul class="space-y-3 text-xs text-gray-300 flex-grow font-light">
-                            <li>• Basic of Stock Market</li>
-                            <li>• Market Psychology & Setup</li>
-                            <li>• Ultimate Options Trading</li>
-                            <li>• SMC & FTC Strategy</li>
+                            <li class="flex items-start gap-2"><span class="text-[#EAB308] shrink-0">•</span> Basic of Stock Market</li>
+                            <li class="flex items-start gap-2"><span class="text-[#EAB308] shrink-0">•</span> Market Psychology & Setup</li>
+                            <li class="flex items-start gap-2"><span class="text-[#EAB308] shrink-0">•</span> Ultimate Options Trading</li>
+                            <li class="flex items-start gap-2"><span class="text-[#EAB308] shrink-0">•</span> IBZ 3.0 & FTC Strategy</li>
+                            <li class="flex items-start gap-2"><span class="text-[#EAB308] shrink-0">•</span> SMC Course</li>
                         </ul>
-                        <button class="w-full py-3 rounded-xl font-bold text-sm text-black mt-8 bg-[#00E5FF]">Get Access</button>
+                        <button class="w-full py-3 rounded-xl font-bold text-sm text-black mt-8 bg-[#EAB308] hover:scale-105 transition-transform shadow-[0_0_15px_rgba(234,179,8,0.3)]">Get Access</button>
                     </div>
-                    <div class="glass-panel p-8 rounded-2xl relative border border-white/5 flex flex-col reveal-element">
-                        <h4 class="text-xl font-bold text-white text-center mt-2 mb-2 uppercase text-[#00E5FF]">NGL INDICATOR</h4>
-                        <p class="text-gray-400 text-xs text-center border-b border-white/10 pb-4 mb-6">Join elite traders in our exclusive community</p>
+
+                    <!-- Arsenal Card 4: AI Chart Analyzer -->
+                    <div class="glass-panel p-8 rounded-2xl relative border border-white/5 flex flex-col reveal-element hover:border-[#00E5FF]/40 transition-all group">
+                        <h4 class="text-xl font-bold text-white text-center mt-2 mb-2 uppercase group-hover:text-[#00E5FF] transition-colors">AI CHART ANALYST</h4>
+                        <p class="text-gray-400 text-xs text-center border-b border-white/10 pb-4 mb-6">Upload chart screenshot for analysis</p>
                         <ul class="space-y-3 text-xs text-gray-300 flex-grow font-light">
-                            <li>• Historical backtesting</li>
-                            <li>• Multiple timeframes</li>
-                            <li>• Custom indicators</li>
-                            <li>• Performance metrics</li>
+                            <li class="flex items-start gap-2"><i data-lucide="scan-line" class="w-3.5 h-3.5 text-[#00E5FF] shrink-0 mt-0.5"></i> Instant technical analysis</li>
+                            <li class="flex items-start gap-2"><i data-lucide="layers" class="w-3.5 h-3.5 text-[#00E5FF] shrink-0 mt-0.5"></i> Multi-timeframe context</li>
+                            <li class="flex items-start gap-2"><i data-lucide="crosshair" class="w-3.5 h-3.5 text-[#00E5FF] shrink-0 mt-0.5"></i> Key S/R zones mapped</li>
+                            <li class="flex items-start gap-2"><i data-lucide="trending-up" class="w-3.5 h-3.5 text-[#00E5FF] shrink-0 mt-0.5"></i> Pattern recognition</li>
                         </ul>
-                        <button class="w-full py-3 rounded-xl font-bold text-sm text-black mt-8 bg-[#00E5FF]">Get Access</button>
+                        <button class="w-full py-3 rounded-xl font-bold text-sm border border-white/10 bg-white/5 text-[#00E5FF] mt-8 hover:bg-[#00E5FF] hover:text-black hover:border-[#00E5FF] transition-all">Analyze Chart</button>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- FOOTER -->
+        <!-- SOCIAL / COMMUNITY SECTION -->
+        <section class="py-24 lg:py-32 relative z-10 border-t border-white/5" id="community">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16 reveal-element">
+                    <h3 class="text-3xl md:text-5xl font-bold tracking-tight mb-4 text-[#00E5FF]">Connect With Us</h3>
+                    <p class="text-gray-400 text-sm md:text-base font-light">Join our growing community across all platforms for exclusive content and insights</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    
+                    <!-- Telegram -->
+                    <div class="glass-panel p-6 rounded-2xl flex flex-col reveal-element hover:border-white/30 hover:-translate-y-1 transition-all">
+                        <div class="flex items-center gap-4 mb-5"><div class="w-10 h-10 rounded-xl flex items-center justify-center bg-[#0088cc]"><i data-lucide="send" class="w-4 h-4 text-white"></i></div><div><h4 class="text-white font-bold">Telegram</h4><p class="text-gray-400 text-xs">@longasiaupdates</p></div></div>
+                        <p class="text-gray-400 text-[13px] mb-6 flex-grow font-light">Real-time trading signals and market analysis</p>
+                        <a href="https://t.me/longasiaupdates" target="_blank" class="w-full py-2.5 rounded-lg border text-xs font-semibold bg-[#0088cc]/10 border-[#0088cc]/30 text-white text-center hover:bg-[#0088cc]/20 transition-all block">Follow on Telegram</a>
+                    </div>
+                    
+                    <!-- YouTube -->
+                    <div class="glass-panel p-6 rounded-2xl flex flex-col reveal-element hover:border-white/30 hover:-translate-y-1 transition-all">
+                        <div class="flex items-center gap-4 mb-5">
+                            <div class="w-10 h-10 rounded-xl overflow-hidden bg-black flex items-center justify-center border border-white/10 p-0.5">
+                                <img src="https://i.ibb.co/vCS0fpm9/Screenshot-2026-08-26-163201.png" alt="YouTube" class="w-full h-full object-contain">
+                            </div>
+                            <div><h4 class="text-white font-bold">YouTube</h4><p class="text-gray-400 text-xs">@NGLTrader</p></div>
+                        </div>
+                        <p class="text-gray-400 text-[13px] mb-6 flex-grow font-light">Educational content and market breakdowns</p>
+                        <a href="#" class="w-full py-2.5 rounded-lg border text-xs font-semibold bg-[#ff0000]/10 border-[#ff0000]/30 text-white text-center hover:bg-[#ff0000]/20 transition-all block">Follow on YouTube</a>
+                    </div>
+
+                    <!-- X (Twitter) -->
+                    <div class="glass-panel p-6 rounded-2xl flex flex-col reveal-element hover:border-white/30 hover:-translate-y-1 transition-all">
+                        <div class="flex items-center gap-4 mb-5">
+                            <div class="w-10 h-10 rounded-xl flex items-center justify-center bg-black border border-white/20">
+                                <svg class="w-4 h-4 fill-white" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 24.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                            </div>
+                            <div><h4 class="text-white font-bold">X</h4><p class="text-gray-400 text-xs">@NGL_Traders</p></div>
+                        </div>
+                        <p class="text-gray-400 text-[13px] mb-6 flex-grow font-light">Market updates and quick insights</p>
+                        <a href="https://x.com/NGL_Traders" target="_blank" class="w-full py-2.5 rounded-lg border text-xs font-semibold bg-white/5 border-white/20 text-white text-center hover:bg-white/10 transition-all block">Follow on X</a>
+                    </div>
+
+                    <!-- Instagram -->
+                    <div class="glass-panel p-6 rounded-2xl flex flex-col reveal-element hover:border-white/30 hover:-translate-y-1 transition-all">
+                        <div class="flex items-center gap-4 mb-5">
+                            <div class="w-10 h-10 rounded-xl overflow-hidden bg-black flex items-center justify-center border border-white/10 p-0.5">
+                                <img src="https://i.ibb.co/ZR3qsntK/Screenshot-2026-08-26-170309.png" alt="Instagram" class="w-full h-full object-contain">
+                            </div>
+                            <div><h4 class="text-white font-bold">Instagram</h4><p class="text-gray-400 text-xs">@ngl_traders</p></div>
+                        </div>
+                        <p class="text-gray-400 text-[13px] mb-6 flex-grow font-light">Behind the scenes and lifestyle content</p>
+                        <a href="https://www.instagram.com/ngl_traders?igsi=ZGcyMHk0cTBnaTli" target="_blank" class="w-full py-2.5 rounded-lg border text-xs font-semibold bg-white/10 border-white/30 text-white text-center hover:bg-white/20 transition-all block">Follow on Instagram</a>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        </div> <!-- END OF HOME PAGE VIEW -->
+
+        <!-- VIP PAGE VIEW (Hidden by default) -->
+        <div id="view-vip" class="hidden relative z-10 pt-36 pb-24 min-h-screen">
+            <div class="max-w-6xl mx-auto px-6 md:px-12 reveal-element visible">
+                <!-- Back Button -->
+                <button onclick="showHome()" class="mb-8 inline-flex items-center gap-2 text-gray-400 hover:text-[#00E5FF] transition-colors font-mono text-sm uppercase tracking-widest bg-white/5 border border-white/10 px-4 py-2 rounded-full backdrop-blur-md">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Return to Platform
+                </button>
+                
+                <div class="glass-panel p-8 md:p-12 rounded-3xl border border-[#00E5FF]/20 shadow-[0_0_50px_rgba(0,229,255,0.05)]">
+                    
+                    <div class="text-center mb-16">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[10px] font-mono mb-4 bg-[#00E5FF]/10 border-[#00E5FF]/30 text-[#00E5FF]">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#00E5FF] animate-pulse"></span> EXCLUSIVE ACCESS
+                        </div>
+                        <h2 class="text-3xl md:text-5xl font-bold text-white tracking-tight mb-4">Unlock VIP Signals</h2>
+                        <p class="text-gray-400 max-w-2xl mx-auto">Follow these exact steps to open your account, fund it, and verify your access with our team to join the premium signals desk instantly.</p>
+                    </div>
+                    
+                    <div class="grid lg:grid-cols-5 gap-12 lg:gap-16 items-start">
+                        
+                        <!-- Left: Steps (Takes up 3 columns) -->
+                        <div class="lg:col-span-3 space-y-8 relative">
+                           <!-- Step 1 -->
+                           <div class="bg-[#0a0c10]/80 p-8 rounded-2xl border border-white/5 relative overflow-hidden group hover:border-[#00E5FF]/30 transition-colors">
+                               <div class="absolute top-0 left-0 w-1 h-full bg-[#00E5FF]"></div>
+                               <h4 class="text-xl font-bold text-white mb-2 flex items-center gap-3">
+                                   <span class="w-8 h-8 rounded-full bg-[#00E5FF]/10 text-[#00E5FF] flex items-center justify-center text-sm border border-[#00E5FF]/30">1</span>
+                                   Create VT Markets Account
+                               </h4>
+                               <p class="text-gray-400 text-sm mb-6 pl-11">Register a brand new live trading account using our exclusive partner referral link below to qualify for VIP access.</p>
+                               <div class="pl-11">
+                                   <a href="#" target="_blank" class="inline-flex items-center justify-center w-full sm:w-auto px-8 py-3.5 rounded-xl font-bold text-sm bg-[#00E5FF] text-black hover:scale-[1.02] transition-transform shadow-[0_0_20px_rgba(0,229,255,0.2)]">Open Account Now</a>
+                               </div>
+                           </div>
+                           
+                           <!-- Step 2 -->
+                           <div class="bg-[#0a0c10]/80 p-8 rounded-2xl border border-white/5 relative overflow-hidden">
+                               <div class="absolute top-0 left-0 w-1 h-full bg-white/20"></div>
+                               <h4 class="text-xl font-bold text-white mb-2 flex items-center gap-3">
+                                   <span class="w-8 h-8 rounded-full bg-white/5 text-gray-400 flex items-center justify-center text-sm border border-white/10">2</span>
+                                   Fund Your Account
+                               </h4>
+                               <p class="text-gray-400 text-sm pl-11">Deposit the minimum required trading capital to activate your live account. This ensures you are ready to execute signals.</p>
+                           </div>
+
+                           <!-- Step 3 -->
+                           <div class="bg-[#0a0c10]/80 p-8 rounded-2xl border border-white/5 relative overflow-hidden group hover:border-[#25D366]/30 transition-colors">
+                               <div class="absolute top-0 left-0 w-1 h-full bg-[#25D366]"></div>
+                               <h4 class="text-xl font-bold text-white mb-2 flex items-center gap-3">
+                                   <span class="w-8 h-8 rounded-full bg-[#25D366]/10 text-[#25D366] flex items-center justify-center text-sm border border-[#25D366]/30">3</span>
+                                   Send Proof for Access
+                               </h4>
+                               <p class="text-gray-400 text-sm mb-6 pl-11">Send us a clear screenshot of your funded VT Markets account dashboard directly to our dedicated WhatsApp support.</p>
+                               <div class="pl-11">
+                                   <a href="https://wa.me/919209282118?text=Hello%20NGL%20Trader,%20here%20is%20the%20screenshot%20proof%20of%20my%20funded%20VT%20Markets%20account%20to%20join%20the%20VIP%20Signals." target="_blank" class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-3.5 rounded-xl font-bold text-sm bg-[#25D366]/10 border border-[#25D366]/50 text-[#25D366] hover:bg-[#25D366]/20 transition-colors">
+                                       <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+                                       Send Proof via WhatsApp
+                                   </a>
+                               </div>
+                           </div>
+                        </div>
+                        
+                        <!-- Right: Video (Takes up 2 columns) -->
+                        <div class="lg:col-span-2 lg:sticky lg:top-36 bg-[#0a0c10]/80 p-6 rounded-2xl border border-white/5">
+                            <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                                <i data-lucide="play-circle" class="w-5 h-5 text-[#00E5FF]"></i> Full Tutorial Guide
+                            </h3>
+                            <div class="w-full aspect-video rounded-xl overflow-hidden border border-[#00E5FF]/20 bg-black shadow-2xl relative group">
+                                <iframe width="100%" height="100%" src="https://www.youtube.com/embed/dQw4w9WgXcQ?si=abcdefg12345" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen class="relative z-10"></iframe>
+                            </div>
+                            <p class="text-gray-400 text-sm mt-5 leading-relaxed">Ensure you watch the full setup guide to link your account correctly and prevent any delays in gaining VIP Access.</p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GIVEAWAY PAGE VIEW (Hidden by default) -->
+        <div id="view-giveaway" class="hidden relative z-10 pt-36 pb-24 min-h-screen">
+            <div class="max-w-6xl mx-auto px-6 md:px-12 reveal-element visible">
+                <!-- Back Button -->
+                <button onclick="showHome()" class="mb-8 inline-flex items-center gap-2 text-gray-400 hover:text-[#00E5FF] transition-colors font-mono text-sm uppercase tracking-widest bg-white/5 border border-white/10 px-4 py-2 rounded-full backdrop-blur-md">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Return to Platform
+                </button>
+                
+                <div class="glass-panel p-8 md:p-12 rounded-3xl border border-[#00E5FF]/20 shadow-[0_0_50px_rgba(0,229,255,0.05)] text-center">
+                    
+                    <div class="inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-full border text-[11px] font-mono mb-6 bg-[#00E5FF]/10 border-[#00E5FF]/30 text-[#00E5FF] tracking-widest">
+                        <i data-lucide="gift" class="w-3.5 h-3.5"></i> MONTHLY REWARD POOL
+                    </div>
+                    
+                    <h2 class="text-4xl md:text-6xl font-bold text-white tracking-tight mb-6">$100 Monthly <span class="text-[#00E5FF]">Giveaway</span></h2>
+                    <p class="text-gray-400 max-w-2xl mx-auto text-sm md:text-base leading-relaxed mb-12">Become a part of our exclusive monthly giveaway. Simply open a trading account with VT Markets through our link and actively trade to automatically enter the draw.</p>
+                    
+                    <div class="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto text-left">
+                        <!-- Step 1 -->
+                        <div class="bg-[#0a0c10]/80 border border-white/5 p-8 rounded-2xl relative group hover:border-[#00E5FF]/40 transition-colors shadow-lg">
+                            <div class="text-[#00E5FF] font-mono text-4xl font-bold mb-4 opacity-50">01</div>
+                            <h4 class="text-xl font-bold text-white mb-3">Open Account</h4>
+                            <p class="text-gray-400 text-sm mb-6 flex-grow">Register a new live trading account using our exclusive VT Markets partner link.</p>
+                            <a href="#" class="inline-block w-full py-3 rounded-xl text-center font-bold text-sm bg-white/5 text-[#00E5FF] border border-[#00E5FF]/30 hover:bg-[#00E5FF] hover:text-black transition-all">Sign Up Now</a>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="bg-[#0a0c10]/80 border border-white/5 p-8 rounded-2xl relative group hover:border-[#00E5FF]/40 transition-colors shadow-lg">
+                            <div class="text-[#00E5FF] font-mono text-4xl font-bold mb-4 opacity-50">02</div>
+                            <h4 class="text-xl font-bold text-white mb-3">Fund & Trade</h4>
+                            <p class="text-gray-400 text-sm mb-6 flex-grow">Deposit funds and place your trades. Actively trading accounts are eligible for the draw.</p>
+                            <div class="inline-block w-full py-3 rounded-xl text-center font-bold text-sm bg-white/5 text-gray-500 border border-white/10">Trade to Qualify</div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="bg-[#0a0c10]/80 border border-white/5 p-8 rounded-2xl relative group hover:border-[#25D366]/40 transition-colors shadow-lg">
+                            <div class="text-[#25D366] font-mono text-4xl font-bold mb-4 opacity-50">03</div>
+                            <h4 class="text-xl font-bold text-white mb-3">Submit Entry</h4>
+                            <p class="text-gray-400 text-sm mb-6 flex-grow">Send us your VT Markets account ID via WhatsApp to confirm your giveaway entry.</p>
+                            <a href="https://wa.me/919209282118?text=Hello%20NGL%20Trader,%20I%20have%20opened%20my%20VT%20Markets%20account%20for%20the%20giveaway.%20My%20Account%20ID%20is:" target="_blank" class="inline-flex justify-center items-center gap-2 w-full py-3 rounded-xl text-center font-bold text-sm bg-[#25D366]/10 text-[#25D366] border border-[#25D366]/30 hover:bg-[#25D366]/20 transition-all">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+                                Submit Details
+                            </a>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER (Shared between both views) -->
         <footer class="bg-[#040508] border-t border-white/10 pt-20 pb-10 relative z-10">
             <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-20">
                 <div class="mb-16 max-w-2xl">
@@ -482,14 +642,17 @@
                         <span class="font-bold text-lg tracking-[0.15em] text-white uppercase">NGL <span class="text-[#00E5FF]">TRADER</span></span>
                     </div>
                     <p class="text-gray-300 text-sm md:text-base leading-relaxed font-light mb-8">
-                        Empowering traders worldwide with cutting-edge strategies, professional education, and unmatched support since 2018.
+                        Empowering traders worldwide with cutting-edge strategies, professional education, and unmatched support since 2022.
                     </p>
                     <div class="flex gap-4">
-                        <a href="#" class="w-10 h-10 rounded-xl border border-white/10 bg-white/5 flex items-center justify-center text-gray-300 hover:text-white"><i data-lucide="message-square" class="w-4 h-4"></i></a>
-                        <a href="#" class="w-10 h-10 rounded-xl border border-white/10 bg-white/5 flex items-center justify-center text-gray-300 hover:text-white"><i data-lucide="youtube" class="w-4 h-4"></i></a>
-                        <a href="#" class="w-10 h-10 rounded-xl border border-white/10 bg-white/5 flex items-center justify-center text-gray-300 hover:text-white"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 24.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-                        <a href="#" class="w-10 h-10 rounded-xl border border-white/10 bg-white/5 flex items-center justify-center text-gray-300 hover:text-white"><i data-lucide="instagram" class="w-4 h-4"></i></a>
-                        <a href="#" class="w-10 h-10 rounded-xl border border-white/10 bg-white/5 flex items-center justify-center text-gray-300 hover:text-white"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+                        <a href="https://t.me/longasiaupdates" target="_blank" class="w-10 h-10 rounded-xl border border-white/10 bg-white/5 flex items-center justify-center text-gray-300 hover:text-white hover:border-white/30 transition-all"><i data-lucide="send" class="w-4 h-4"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-xl border border-white/10 bg-white/5 flex items-center justify-center text-gray-300 hover:text-white hover:border-white/30 transition-all p-2">
+                            <img src="https://i.ibb.co/vCS0fpm9/Screenshot-2026-08-26-163201.png" alt="YouTube" class="w-full h-full object-contain rounded-md">
+                        </a>
+                        <a href="https://x.com/NGL_Traders" target="_blank" class="w-10 h-10 rounded-xl border border-white/10 bg-white/5 flex items-center justify-center text-gray-300 hover:text-white hover:border-white/30 transition-all"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 24.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                        <a href="https://www.instagram.com/ngl_traders?igsi=ZGcyMHk0cTBnaTli" target="_blank" class="w-10 h-10 rounded-xl border border-white/10 bg-white/5 flex items-center justify-center text-gray-300 hover:text-white hover:border-white/30 transition-all p-2">
+                            <img src="https://i.ibb.co/ZR3qsntK/Screenshot-2026-08-26-170309.png" alt="Instagram" class="w-full h-full object-contain rounded-md">
+                        </a>
                     </div>
                 </div>
 
@@ -505,9 +668,9 @@
                     <div>
                         <h4 class="text-white font-bold text-lg mb-6">Contact</h4>
                         <ul class="space-y-4 text-sm text-gray-300">
-                            <li class="flex items-center gap-3"><i data-lucide="mail" class="w-4 h-4 text-[#00E5FF]"></i> <a href="mailto:support@ngltrader.com">support@ngltrader.com</a></li>
-                            <li class="flex items-center gap-3"><i data-lucide="phone" class="w-4 h-4 text-[#00E5FF]"></i> <a href="tel:+919209282118">+91 92092 82118</a></li>
-                            <li class="flex items-center gap-3"><i data-lucide="map-pin" class="w-4 h-4 text-[#00E5FF]"></i> <span>Dubai</span></li>
+                            <li class="flex items-center gap-3"><i data-lucide="mail" class="w-4 h-4 text-[#00E5FF]"></i> <a href="mailto:ngltraders18@gmail.com" class="hover:text-white">ngltraders18@gmail.com</a></li>
+                            <li class="flex items-center gap-3"><i data-lucide="phone" class="w-4 h-4 text-[#00E5FF]"></i> <a href="tel:+919209282118" class="hover:text-white">+91 92092 82118</a></li>
+                            <li class="flex items-center gap-3"><i data-lucide="map-pin" class="w-4 h-4 text-[#00E5FF]"></i> <span>India</span></li>
                         </ul>
                     </div>
                 </div>
@@ -522,6 +685,31 @@
 
     <!-- SCRIPTS -->
     <script>
+        // Page Navigation Functions
+        function showVipPage() {
+            document.getElementById('view-home').classList.add('hidden');
+            document.getElementById('view-giveaway').classList.add('hidden');
+            document.getElementById('view-vip').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if(menuOpen) mobileMenuBtn.click();
+        }
+        
+        function showGiveawayPage() {
+            document.getElementById('view-home').classList.add('hidden');
+            document.getElementById('view-vip').classList.add('hidden');
+            document.getElementById('view-giveaway').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if(menuOpen) mobileMenuBtn.click();
+        }
+        
+        function showHome() {
+            document.getElementById('view-vip').classList.add('hidden');
+            document.getElementById('view-giveaway').classList.add('hidden');
+            document.getElementById('view-home').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if(menuOpen) mobileMenuBtn.click();
+        }
+
         // Mobile Menu Toggle
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
